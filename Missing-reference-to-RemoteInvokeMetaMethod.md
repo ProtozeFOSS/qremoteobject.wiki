@@ -6,38 +6,70 @@ Now open the file qobjectdefs.h for writing.
 
 Locate the "QMetaObject::Call" enum (somewhere around line 550+) . At the end, append RemoteInvokeMetaMethod.
 
-Before:
-`   enum Call {`
-        `InvokeMetaMethod,`
-        `ReadProperty,`
-        `WriteProperty,`
-        `ResetProperty,`
-        `QueryPropertyDesignable,`
-        `QueryPropertyScriptable,`
-        `QueryPropertyStored,`
-        `QueryPropertyEditable,`
-        `QueryPropertyUser,`
-        `CreateInstance,`
-        `IndexOfMethod,`
-        `RegisterPropertyMetaType,`
-        `RegisterMethodArgumentMetaType`
-    `};`
-After:
-` enum Call {`
-        `InvokeMetaMethod,`
-        `ReadProperty,`
-        `WriteProperty,`
-        `ResetProperty,`
-        `QueryPropertyDesignable,`
-        `QueryPropertyScriptable,`
-        `QueryPropertyStored,`
-        `QueryPropertyEditable,`
-        `QueryPropertyUser,`
-        `CreateInstance,`
-        `IndexOfMethod,`
-        `RegisterPropertyMetaType,`
-        `RegisterMethodArgumentMetaType,`
-	`RemoteInvokeMetaMethod`
-    `};`
+## Before:
+>  enum Call {
 
-I have seen Zero adverse affects in non-remote object based projects based on this change. If you find one please reply.
+>         InvokeMetaMethod,
+
+>         ReadProperty,
+
+>         WriteProperty,
+
+>         ResetProperty,
+
+>         QueryPropertyDesignable,
+
+>         QueryPropertyScriptable,
+
+>         QueryPropertyStored,
+
+>         QueryPropertyEditable,
+
+>         QueryPropertyUser,
+
+>         CreateInstance,
+
+>         IndexOfMethod,
+
+>         RegisterPropertyMetaType,
+
+>         RegisterMethodArgumentMetaType
+
+>     };
+
+
+## After:
+>  enum Call {
+
+>         InvokeMetaMethod,
+
+>         ReadProperty,
+
+>         WriteProperty,
+
+>         ResetProperty,
+
+>         QueryPropertyDesignable,
+
+>         QueryPropertyScriptable,
+
+>         QueryPropertyStored,
+
+>         QueryPropertyEditable,
+
+>         QueryPropertyUser,
+
+>         CreateInstance,
+
+>         IndexOfMethod,
+
+>         RegisterPropertyMetaType,
+
+>         RegisterMethodArgumentMetaType,
+
+> 	  RemoteInvokeMetaMethod
+
+>     };
+
+
+I have seen Zero adverse affects in non-remote object based projects with this change. If you find one please reply.
